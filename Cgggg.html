@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121316">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="المصمم كرواتي">
+  <meta name="description" content="استوديو المصمم كرواتي: أفكار المشاريع، حاسبة أبعاد التصدير، وقائمة نشر GitHub Pages وتثبيت الآيفون.">
+  <link id="apple-touch-icon" rel="apple-touch-icon">
+  <link id="pwa-manifest" rel="manifest">
+  <title>المصمم كرواتي</title>
+  <style>
+    :root {
+      --bg-canvas: #101215;
+      --bg-surface: #171a1f;
+      --bg-elevated: #1f232a;
+      --bg-input: #121519;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+      --border-amber: rgba(245, 158, 11, 0.42);
+      --text-primary: #f3f4f6;
+      --text-secondary: #9ca3af;
+      --text-muted: #6b7280;
+      --amber: #f59e0b;
+      --amber-bright: #fbbf24;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --emerald: #10b981;
+      --danger: #ef4444;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-sm: 9px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(245, 158, 11, 0.09), transparent 42%),
+        radial-gradient(circle at 15% 100%, rgba(217, 119, 6, 0.06), transparent 45%),
+        var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: max(28px, env(safe-area-inset-bottom));
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 14px 36px;
+    }
+
+    @media (min-width: 768px) {
+      .app-shell {
+        padding: 28px 24px 48px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-mark {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #23272f, #14171c);
+      border: 1px solid var(--border-amber);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+
+    .brand-title {
+      font-size: clamp(1.25rem, 3.5vw, 1.65rem);
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      box-shadow: 0 0 10px var(--amber);
+    }
+
+    .status-pill.standalone .status-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+    }
+
+    /* Notice strip */
+    .safari-tip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      color: #fde68a;
+    }
+
+    .safari-tip strong {
+      color: var(--amber-bright);
+    }
+
+    /* Grid Layout */
+    .grid-main {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .grid-main {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: start;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .card-tag {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--amber-bright);
+      background: var(--amber-soft);
+      border: 1px solid var(--border-amber);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Forms & Inputs */
+    label {
+      display: block;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+    }
+
+    textarea {
+      min-height: 78px;
+      resize: vertical;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .field-group {
+      margin-bottom: 10px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      border: 1px solid transparent;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 10px 14px;
+      min-height: 42px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-amber {
+      background: var(--amber);
+      color: #111317;
+    }
+
+    .btn-amber:hover {
+      background: var(--amber-bright);
+    }
+
+    .btn-ghost {
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      border-color: var(--border-subtle);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--border-amber);
+      color: var(--amber-bright);
+    }
+
+    .btn-danger-soft {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.28);
+      padding: 6px 10px;
+      min-height: 34px;
+      font-size: 0.78rem;
+    }
+
+    .btn-danger-soft:hover {
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    /* Notes List */
+    .notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .note-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-right: 3px solid var(--amber);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .note-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .note-title {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+
+    .note-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .note-body {
+      font-size: 0.87rem;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 22px 12px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+    }
+
+    /* Calculator */
+    .preset-bar {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (min-width: 520px) {
+      .preset-bar {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .preset-btn {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      padding: 9px 8px;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn .p-name {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .preset-btn .p-ratio {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .preset-btn.active {
+      background: var(--amber-soft);
+      border-color: var(--amber);
+    }
+
+    .preset-btn.active .p-name,
+    .preset-btn.active .p-ratio {
+      color: var(--amber-bright);
+    }
+
+    .calc-stage {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .preview-frame-box {
+      width: 84px;
+      height: 84px;
+      display: grid;
+      place-items: center;
+      background: #0c0e11;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      flex-shrink: 0;
+    }
+
+    .ratio-box {
+      border: 2px solid var(--amber);
+      background: rgba(245, 158, 11, 0.16);
+      border-radius: 4px;
+      transition: width 0.2s ease, height 0.2s ease;
+    }
+
+    .calc-specs {
+      flex: 1;
+    }
+
+    .spec-line {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .spec-line strong {
+      color: var(--text-primary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .copy-feedback {
+      font-size: 0.78rem;
+      color: var(--emerald);
+      min-height: 18px;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Checklist */
+    .stack-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .check-item:hover {
+      border-color: var(--border-amber);
+    }
+
+    .check-item input[type="checkbox"] {
+      accent-color: var(--amber);
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .check-text {
+      font-size: 0.85rem;
+      color: var(--text-primary);
+    }
+
+    .check-item.done .check-text {
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 7px;
+      background: var(--bg-input);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--amber), var(--amber-bright));
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="30" height="30" viewBox="0 0 32 32" fill="none">
+            <rect x="4" y="4" width="24" height="24" rx="6" stroke="#f59e0b" stroke-width="2.2"/>
+            <path d="M10 22V10l6 6 6-6v12" stroke="#fbbf24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">المصمم كرواتي</h1>
+          <p class="brand-sub">مساحة عمل سريعة للأفكار، أبعاد التصدير، ونشر GitHub Pages للآيفون</p>
+        </div>
+      </div>
+
+      <div id="envBadge" class="status-pill">
+        <span class="status-dot"></span>
+        <span id="envText">وضع المتصفح</span>
+      </div>
+    </header>
+
+    <div class="safari-tip">
+      <div>
+        <strong>تثبيت آيفون (Safari):</strong> بعد فتح الملف عبر رابط <strong>HTTPS</strong> على GitHub Pages، اضغط زر <strong>المشاركة</strong> ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.
+      </div>
+      <span id="manifestStatus" style="font-size:0.78rem;font-weight:700;">PWA جاهز</span>
+    </div>
+
+    <main class="grid-main">
+      <!-- العمود الأيمن: أفكار وملاحظات المشاريع -->
+      <section class="card" aria-label="أفكار وملاحظات المشاريع">
+        <div class="card-header">
+          <h2 class="card-title">أفكار وملاحظات المشاريع</h2>
+          <span class="card-tag" id="notesCountTag">0 فكرة</span>
+        </div>
+
+        <form id="noteForm">
+          <div class="row-2">
+            <div>
+              <label for="noteTitle">عنوان المشروع أو الفكرة</label>
+              <input id="noteTitle" type="text" placeholder="مثال: مونتاج إعلان سريع" required>
+            </div>
+            <div>
+              <label for="noteCategory">التصنيف</label>
+              <select id="noteCategory">
+                <option value="تصميم">تصميم</option>
+                <option value="مونتاج">مونتاج</option>
+                <option value="هوية بصرية">هوية بصرية</option>
+                <option value="نشر">نشر</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="noteBody">التفاصيل أو خطوات التنفيذ</label>
+            <textarea id="noteBody" placeholder="اكتب الفكرة، الألوان، المقاس، أو ملاحظات التعديل..."></textarea>
+          </div>
+
+          <div class="btn-row">
+            <button type="submit" class="btn btn-amber">حفظ الفكرة</button>
+            <button type="button" id="clearNotesBtn" class="btn btn-ghost">مسح الكل</button>
+          </div>
+        </form>
+
+        <div id="notesContainer" class="notes-list"></div>
+      </section>
+
+      <!-- العمود الأيسر: حاسبة الأبعاد + قائمة التحقق -->
+      <div class="stack-col">
+        <section class="card" aria-label="حاسبة أبعاد التصدير">
+          <div class="card-header">
+            <h2 class="card-title">حاسبة أبعاد التصدير</h2>
+            <span class="card-tag" id="ratioBadge">9:16</span>
+          </div>
+
+          <div class="preset-bar" id="presetBar">
+            <button type="button" class="preset-btn active" data-w="1080" data-h="1920" data-label="TikTok 9:16">
+              <span class="p-name">TikTok</span>
+              <span class="p-ratio">9:16 • 1080×1920</span>
+            </button>
+            <button type="button" class="preset-btn" data-w="1080" data-h="1920" data-label="Reels / Shorts 9:16">
+              <span class="p-name">Reels / Shorts</span>
+              <span class="p-ratio">9:16 • 1080×1920</span>
+            </button>
+            <button type="button" class="preset-btn" data-w="1920" data-h="1080" data-label="YouTube 16:9">
+              <span class="p-name">YouTube</span>
+              <span class="p-ratio">16:9 • 1920×1080</span>
+            </button>
+            <button type="button" class="preset-btn" data-w="1080" data-h="1080" data-label="Square 1:1">
+              <span class="p-name">Square</span>
+              <span class="p-ratio">1:1 • 1080×1080</span>
+            </button>
+          </div>
+
+          <div class="row-2">
+            <div>
+              <label for="baseWidth">العرض الأساسي (px)</label>
+              <input id="baseWidth" type="number" min="64" max="8192" step="1" value="1080">
+            </div>
+            <div>
+              <label for="scaleFactor">معامل التصدير (Scale)</label>
+              <select id="scaleFactor">
+                <option value="1" selected>1x (قياسي)</option>
+                <option value="1.5">1.5x (عالي)</option>
+                <option value="2">2x (مضاعف)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="calc-stage">
+            <div class="preview-frame-box">
+              <div id="ratioBox" class="ratio-box" style="width: 38px; height: 66px;"></div>
+            </div>
+            <div class="calc-specs">
+              <div class="spec-line">القالب المختار: <strong id="specPreset">TikTok 9:16</strong></div>
+              <div class="spec-line">أبعاد التصدير النهائية: <strong id="specFinalDims">1080 × 1920 px</strong></div>
+              <div class="spec-line">نسبة العرض للارتفاع: <strong id="specRatioVal">0.56 : 1</strong></div>
+              <div class="btn-row">
+                <button type="button" id="copyDimsBtn" class="btn btn-amber" style="min-height:36px;padding:7px 12px;font-size:0.8rem;">نسخ الأبعاد</button>
+              </div>
+              <div id="copyFeedback" class="copy-feedback"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="قائمة نشر GitHub Pages وتثبيت الآيفون">
+          <div class="card-header">
+            <h2 class="card-title">نشر GitHub Pages وتثبيت الآيفون</h2>
+            <span class="card-tag" id="checklistProgressText">0 / 5</span>
+          </div>
+
+          <div class="progress-bar-wrap">
+            <div id="checklistBar" class="progress-bar-fill"></div>
+          </div>
+
+          <div id="checklistBox" class="checklist"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_NOTES_KEY = "karwati_designer_notes_v1";
+      const STORAGE_CHECK_KEY = "karwati_designer_checklist_v1";
+
+      const CHECKLIST_STEPS = [
+        { id: "save_html", text: "حفظ هذا الملف باسم index.html على الهاتف أو الحاسوب." },
+        { id: "create_repo", text: "إنشاء مستودع عام (Public) جديد في GitHub ورفع index.html فيه." },
+        { id: "enable_pages", text: "تفعيل GitHub Pages من Settings ← Pages على فرع main وانتظار رابط https://." },
+        { id: "open_safari", text: "فتح رابط GitHub Pages المباشر داخل متصفح Safari على الآيفون." },
+        { id: "add_home", text: "الضغط على زر المشاركة في Safari ثم اختيار «إضافة إلى الشاشة الرئيسية»." }
+      ];
+
+      // إنشاء أيقونة SVG للمصمم كرواتي وربط manifest + apple-touch-icon عبر Blob
+      function buildSvgIconDataUrl() {
+        const svg = [
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">',
+          '<rect width="512" height="512" rx="112" fill="#121418"/>',
+          '<rect x="36" y="36" width="440" height="440" rx="86" fill="none" stroke="#f59e0b" stroke-width="14"/>',
+          '<path d="M136 356V156l120 112 120-112v200" fill="none" stroke="#fbbf24" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>',
+          '</svg>'
+        ].join("");
+        return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      }
+
+      function setupPwaAssets() {
+        const iconUrl = buildSvgIconDataUrl();
+        const appleIcon = document.getElementById("apple-touch-icon");
+        if (appleIcon) appleIcon.href = iconUrl;
+
+        const manifestData = {
+          name: "المصمم كرواتي",
+          short_name: "كرواتي",
+          description: "استوديو المصمم كرواتي للأفكار وحاسبة الأبعاد ونشر GitHub Pages.",
+          lang: "ar",
+          dir: "rtl",
+          start_url: "./",
+          scope: "./",
+          display: "standalone",
+          background_color: "#101215",
+          theme_color: "#121316",
+          icons: [
+            {
+              src: iconUrl,
+              sizes: "512x512",
+              type: "image/svg+xml",
+              purpose: "any maskable"
+            }
+          ]
+        };
+
+        try {
+          const blob = new Blob([JSON.stringify(manifestData)], { type: "application/manifest+json" });
+          const manifestUrl = URL.createObjectURL(blob);
+          const linkEl = document.getElementById("pwa-manifest");
+          if (linkEl) linkEl.href = manifestUrl;
+        } catch (_) {
+          const statusEl = document.getElementById("manifestStatus");
+          if (statusEl) statusEl.textContent = "وضع محلي";
+        }
+      }
+
+      function detectDisplayMode() {
+        const badge = document.getElementById("envBadge");
+        const label = document.getElementById("envText");
+        const isStandalone =
+          window.matchMedia("(display-mode: standalone)").matches ||
+          window.navigator.standalone === true;
+
+        if (isStandalone) {
+          badge.classList.add("standalone");
+          label.textContent = "مثبّت على الشاشة الرئيسية";
+        } else {
+          badge.classList.remove("standalone");
+          label.textContent = "وضع المتصفح";
+        }
+      }
+
+      // --- إدارة الأفكار والملاحظات ---
+      function loadNotes() {
+        try {
+          const raw = localStorage.getItem(STORAGE_NOTES_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveNotes(notes) {
+        try {
+          localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(notes));
+        } catch (_) {
+          // تجاهل أخطاء التخزين إن وُجدت
+        }
+      }
+
+      function renderNotes() {
+        const notes = loadNotes();
+        const container = document.getElementById("notesContainer");
+        const countTag = document.getElementById("notesCountTag");
+        countTag.textContent = notes.length + (notes.length === 1 ? " فكرة" : " أفكار");
+
+        if (!notes.length) {
+          container.innerHTML = '<div class="empty-state">لا توجد أفكار محفوظة بعد. أضف أول فكرة لمشروعك من الأعلى.</div>';
+          return;
+        }
+
+        container.innerHTML = "";
+        notes.forEach((item) => {
+          const card = document.createElement("article");
+          card.className = "note-item";
+
+          const top = document.createElement("div");
+          top.className = "note-top";
+
+          const titleEl = document.createElement("div");
+          titleEl.className = "note-title";
+          titleEl.textContent = item.title;
+
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "btn btn-danger-soft";
+          delBtn.textContent = "حذف";
+          delBtn.addEventListener("click", () => {
+            const updated = loadNotes().filter((n) => n.id !== item.id);
+            saveNotes(updated);
+            renderNotes();
+          });
+
+          top.appendChild(titleEl);
+          top.appendChild(delBtn);
+
+          const metaEl = document.createElement("div");
+          metaEl.className = "note-meta";
+          metaEl.textContent = `${item.category} • ${item.date}`;
+
+          const bodyEl = document.createElement("div");
+          bodyEl.className = "note-body";
+          bodyEl.textContent = item.body || "بدون تفاصيل إضافية";
+
+          card.appendChild(top);
+          card.appendChild(metaEl);
+          card.appendChild(bodyEl);
+          container.appendChild(card);
+        });
+      }
+
+      function bindNotesForm() {
+        const form = document.getElementById("noteForm");
+        const clearBtn = document.getElementById("clearNotesBtn");
+
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const titleInput = document.getElementById("noteTitle");
+          const catInput = document.getElementById("noteCategory");
+          const bodyInput = document.getElementById("noteBody");
+
+          const title = titleInput.value.trim();
+          if (!title) return;
+
+          const nowStr = new Date().toLocaleDateString("ar-IQ", {
+            month: "short",
+            day: "numeric"
+          });
+
+          const nextNotes = [
+            {
+              id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+              title,
+              category: catInput.value,
+              body: bodyInput.value.trim(),
+              date: nowStr
+            },
+            ...loadNotes()
+          ];
+
+          saveNotes(nextNotes);
+          renderNotes();
+          titleInput.value = "";
+          bodyInput.value = "";
+          titleInput.focus();
+        });
+
+        clearBtn.addEventListener("click", () => {
+          saveNotes([]);
+          renderNotes();
+        });
+      }
+
+      // --- حاسبة أبعاد التصدير ---
+      function bindCalculator() {
+        let currentRatioW = 9;
+        let currentRatioH = 16;
+        let currentLabel = "TikTok 9:16";
+
+        const presetButtons = Array.from(document.querySelectorAll(".preset-btn"));
+        const widthInput = document.getElementById("baseWidth");
+        const scaleSelect = document.getElementById("scaleFactor");
+        const ratioBadge = document.getElementById("ratioBadge");
+        const specPreset = document.getElementById("specPreset");
+        const specFinalDims = document.getElementById("specFinalDims");
+        const specRatioVal = document.getElementById("specRatioVal");
+        const ratioBox = document.getElementById("ratioBox");
+        const copyBtn = document.getElementById("copyDimsBtn");
+        const feedback = document.getElementById("copyFeedback");
+
+        function updateCalc() {
+          const rawW = Math.max(64, Math.min(8192, Number(widthInput.value) || 1080));
+          const scale = Math.max(0.5, Number(scaleSelect.value) || 1);
+
+          const baseH = Math.round((rawW * currentRatioH) / currentRatioW);
+          const finalW = Math.round(rawW * scale);
+          const finalH = Math.round(baseH * scale);
+          const ratioNum = (finalW / Math.max(1, finalH)).toFixed(2);
+
+          ratioBadge.textContent = `${currentRatioW}:${currentRatioH}`;
+          specPreset.textContent = currentLabel;
+          specFinalDims.textContent = `${finalW} × ${finalH} px`;
+          specRatioVal.textContent = `${ratioNum} : 1`;
+
+          const maxSide = 68;
+          if (finalW >= finalH) {
+            ratioBox.style.width = `${maxSide}px`;
+            ratioBox.style.height = `${Math.max(18, Math.round((maxSide * finalH) / finalW))}px`;
+          } else {
+            ratioBox.style.height = `${maxSide}px`;
+            ratioBox.style.width = `${Math.max(18, Math.round((maxSide * finalW) / finalH))}px`;
+          }
+        }
+
+        presetButtons.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            presetButtons.forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+
+            const presetW = Number(btn.dataset.w);
+            const presetH = Number(btn.dataset.h);
+            currentLabel = btn.dataset.label || "مخصص";
+
+            if (presetW === presetH) {
+              currentRatioW = 1;
+              currentRatioH = 1;
+            } else if (presetW > presetH) {
+              currentRatioW = 16;
+              currentRatioH = 9;
+            } else {
+              currentRatioW = 9;
+              currentRatioH = 16;
+            }
+
+            widthInput.value = String(presetW);
+            updateCalc();
+          });
+        });
+
+        widthInput.addEventListener("input", updateCalc);
+        scaleSelect.addEventListener("change", updateCalc);
+
+        copyBtn.addEventListener("click", () => {
+          const textToCopy = `${specPreset.textContent} — ${specFinalDims.textContent}`;
+          let copied = false;
+
+          if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            navigator.clipboard.writeText(textToCopy).catch(() => {});
+            copied = true;
+          }
+
+          if (!copied) {
+            const temp = document.createElement("textarea");
+            temp.value = textToCopy;
+            temp.setAttribute("readonly", "");
+            temp.style.position = "fixed";
+            temp.style.opacity = "0";
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+              document.execCommand("copy");
+              copied = true;
+            } catch (_) {
+              copied = false;
+            }
+            temp.remove();
+          }
+
+          feedback.textContent = copied ? `تم نسخ: ${textToCopy}` : `الأبعاد: ${textToCopy}`;
+          setTimeout(() => {
+            feedback.textContent = "";
+          }, 2400);
+        });
+
+        updateCalc();
+      }
+
+      // --- قائمة التحقق لـ GitHub Pages والآيفون ---
+      function loadChecklistState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_CHECK_KEY);
+          const parsed = raw ? JSON.parse(raw) : {};
+          return parsed && typeof parsed === "object" ? parsed : {};
+        } catch (_) {
+          return {};
+        }
+      }
+
+      function saveChecklistState(state) {
+        try {
+          localStorage.setItem(STORAGE_CHECK_KEY, JSON.stringify(state));
+        } catch (_) {
+          // تجاهل أخطاء التخزين
+        }
+      }
+
+      function renderChecklist() {
+        const box = document.getElementById("checklistBox");
+        const progressText = document.getElementById("checklistProgressText");
+        const progressBar = document.getElementById("checklistBar");
+        const state = loadChecklistState();
+
+        box.innerHTML = "";
+        let doneCount = 0;
+
+        CHECKLIST_STEPS.forEach((step) => {
+          const checked = Boolean(state[step.id]);
+          if (checked) doneCount += 1;
+
+          const row = document.createElement("label");
+          row.className = "check-item" + (checked ? " done" : "");
+
+          const cb = document.createElement("input");
+          cb.type = "checkbox";
+          cb.checked = checked;
+          cb.addEventListener("change", () => {
+            const nextState = loadChecklistState();
+            nextState[step.id] = cb.checked;
+            saveChecklistState(nextState);
+            renderChecklist();
+          });
+
+          const txt = document.createElement("span");
+          txt.className = "check-text";
+          txt.textContent = step.text;
+
+          row.appendChild(cb);
+          row.appendChild(txt);
+          box.appendChild(row);
+        });
+
+        progressText.textContent = `${doneCount} / ${CHECKLIST_STEPS.length}`;
+        const pct = Math.round((doneCount / CHECKLIST_STEPS.length) * 100);
+        progressBar.style.width = `${pct}%`;
+      }
+
+      setupPwaAssets();
+      detectDisplayMode();
+      bindNotesForm();
+      renderNotes();
+      bindCalculator();
+      renderChecklist();
+    })();
+  </script>
+</body>
+</html>
